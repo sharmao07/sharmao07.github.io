@@ -1645,3 +1645,7 @@ img, svg { display: block; }
 .project-links { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 12px; font-size: 14.5px; font-weight: 600; }
 .project-links a { text-decoration: underline; text-underline-offset: 3px; }
 .project-links a:hover { color: var(--muted); }
+
+.project-achievement{margin-top:14px;padding:10px 14px;border:1px solid var(--border,#e4e4e7);border-left:3px solid #f59e0b;border-radius:10px;background:rgba(245,158,11,.08);font-size:14.5px;line-height:1.65}
+.dark .project-achievement{background:rgba(245,158,11,.12)}
+.project-achievement mark{background:rgba(245,158,11,.35);color:inherit;padding:0 4px;border-radius:4px;font-weight:600}
