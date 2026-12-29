@@ -149,15 +149,16 @@
       });
     });
 
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const data = new FormData(form);
       const name = String(data.get('name') || '').trim();
       const email = String(data.get('email') || '').trim();
       const message = String(data.get('message') || '').trim();
+      const topic = topicInput && topicInput.value ? topicInput.value : '';
 
-      if (!name || !message) {
-        showStatus(status, 'Please add your name and a short message.', true);
+      if (!message) {
+        showStatus(status, 'Please add a short message.', true);
         return;
       }
       if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
@@ -165,16 +166,39 @@
         return;
       }
 
-      /* No public email: hand the message to X with the text prefilled.
-         GitHub (github.com/sharmao07) is the other way to reach sharma. */
-      const topic = topicInput && topicInput.value ? ` [${topicInput.value}]` : '';
-      const text = encodeURIComponent(`Hi @sharmao_07${topic} — ${message} — ${name}`);
-      window.open(`https://x.com/intent/tweet?text=${text}`, '_blank', 'noopener');
+      const submitBtn = $('button[type="submit"]', form);
+      if (submitBtn) submitBtn.disabled = true;
+      showStatus(status, 'Sending\u2026', false);
 
-      showStatus(status, 'Thanks! X should open with your message ready to post. You can also reach me on GitHub: github.com/sharmao07', false);
-      form.reset();
-      $$('.chip', form).forEach((c) => c.setAttribute('aria-pressed', 'false'));
-      if (topicInput) topicInput.value = '';
+      const payload = {
+        access_key: String(data.get('access_key') || ''),
+        subject: topic ? `Portfolio contact: ${topic}` : 'Portfolio contact',
+        name: name || 'Anonymous',
+        message: topic ? `[${topic}] ${message}` : message,
+        botcheck: data.get('botcheck') ? true : false,
+      };
+      if (email) payload.email = email;
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload),
+        });
+        const result = await res.json().catch(() => ({}));
+        if (res.ok && result.success) {
+          showStatus(status, 'Thanks! Your message was sent.', false);
+          form.reset();
+          $$('.chip', form).forEach((c) => c.setAttribute('aria-pressed', 'false'));
+          if (topicInput) topicInput.value = '';
+        } else {
+          showStatus(status, 'Something went wrong sending that. Please try again, or reach me on Discord / GitHub.', true);
+        }
+      } catch (err) {
+        showStatus(status, 'Something went wrong sending that. Please try again, or reach me on Discord / GitHub.', true);
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
   }
 

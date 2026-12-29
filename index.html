@@ -360,11 +360,14 @@
         <h2 class="panel-title">Contact</h2>
         <p class="panel-lead">Always glad to connect with developers, open source contributors, researchers and students working on interesting technology.</p>
       </header>
-      <form class="contact-form" data-contact-form novalidate>
+      <form class="contact-form" data-contact-form action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="de960e5d-0e3b-456a-be62-5fdae802f7ba">
+        <input type="hidden" name="subject" value="Portfolio contact">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
         <div class="form-row">
           <div class="field">
-            <label class="field-label" for="cf-name">Name</label>
-            <input class="field-input" id="cf-name" name="name" type="text" autocomplete="name" required>
+            <label class="field-label" for="cf-name">Name <span class="optional">Optional</span></label>
+            <input class="field-input" id="cf-name" name="name" type="text" placeholder="Anonymous is fine" autocomplete="name">
           </div>
           <div class="field">
             <label class="field-label" for="cf-email">Email <span class="optional">Optional</span></label>
@@ -386,12 +389,12 @@
 
         <div class="field">
           <label class="field-label" for="cf-message">Message</label>
-          <p class="field-help" id="cf-message-help">Sending opens X with your message ready to post, or reach me on GitHub. No email needed.</p>
+          <p class="field-help" id="cf-message-help">Send anonymously — name and email are optional. Your message goes straight to my inbox.</p>
           <textarea class="field-textarea" id="cf-message" name="message" placeholder="A few sentences is plenty." aria-describedby="cf-message-help" required></textarea>
         </div>
 
         <div class="form-actions">
-          <button class="btn btn-dark" type="submit">Send via X <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          <button class="btn btn-dark" type="submit">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
         </div>
         <p class="form-status" data-form-status hidden></p>
       </form>
