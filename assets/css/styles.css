@@ -1591,3 +1591,5 @@ img, svg { display: block; }
 /* helpers */
 .mt-3 { margin-top: 12px; }
 .muted { color: var(--muted); }
+
+.pinned-badge { font-weight: 600; color: var(--accent, inherit); white-space: nowrap; }

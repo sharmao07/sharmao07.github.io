@@ -20,7 +20,7 @@
   function fmtDateUpper(iso) { return fmtDate(iso).toUpperCase(); }
 
   function sortedPosts() {
-    return posts.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+    return posts.slice().sort((a, b) => ((b.pinned ? 1 : 0) - (a.pinned ? 1 : 0)) || (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
   }
 
   /* ------------------------------------------------------------------
@@ -71,7 +71,7 @@
     function render() {
       const visible = ordered.filter(matches);
       const isDefaultView = currentCat === 'All' && !query.trim();
-      const featured = isDefaultView ? ordered.find((p) => p.featured) || ordered[0] : null;
+      const featured = isDefaultView ? ordered.find((p) => p.pinned) || ordered.find((p) => p.featured) || ordered[0] : null;
       const rest = featured ? visible.filter((p) => p !== featured) : visible;
 
       if (featured) {
@@ -81,7 +81,7 @@
             <img src="${esc(featured.cover)}" alt="" loading="lazy">
           </a>
           <div class="featured-body">
-            <span class="eyebrow-accent">Featured</span>
+            <span class="eyebrow-accent">${featured.pinned ? '📌 Pinned' : 'Featured'}</span>
             <h2 class="featured-title"><a href="${esc(featured.url || 'post.html?slug='+encodeURIComponent(featured.slug))}" target="_blank" rel="noopener noreferrer">${esc(featured.title)}</a></h2>
             <p class="featured-desc">${esc(featured.description)}</p>
             <p class="post-meta">
@@ -102,7 +102,7 @@
           </a>
           <div>
             <p class="post-meta">
-              <span class="cat">${esc(post.category)}</span><span class="sep">/</span>${fmtDateUpper(post.date)}<span class="sep">/</span>${esc(post.readTime.toUpperCase())}
+              ${post.pinned ? '<span class="pinned-badge">📌 Pinned</span><span class="sep">/</span>' : ''}<span class="cat">${esc(post.category)}</span><span class="sep">/</span>${fmtDateUpper(post.date)}<span class="sep">/</span>${esc(post.readTime.toUpperCase())}
             </p>
             <h3 class="post-row-title"><a href="${esc(post.url || 'post.html?slug='+encodeURIComponent(post.slug))}" target="_blank" rel="noopener noreferrer">${esc(post.title)}</a></h3>
             <p class="post-row-desc">${esc(post.description)}</p>
@@ -218,7 +218,7 @@
           <img src="${esc(post.cover)}" alt="" width="1200" height="675">
         </a>
         <h3 class="card-title"><a href="${esc(post.url || 'post.html?slug='+encodeURIComponent(post.slug))}" target="_blank" rel="noopener noreferrer">${esc(post.title)}</a></h3>
-        <p class="card-date">${fmtDate(post.date)}</p>
+        <p class="card-date">${post.pinned ? '<span class="pinned-badge">📌 Pinned</span> · ' : '' }${fmtDate(post.date)}</p>
       </article>`).join('');
 
     $$('[data-blog-count]').forEach((el) => { el.textContent = `(${posts.length})`; });

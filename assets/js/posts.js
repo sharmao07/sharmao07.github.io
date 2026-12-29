@@ -1,4 +1,7 @@
-/* Writing — sharma's dev.to posts (dev.to/sharma07). Cards link to dev.to. */
+/* Writing — sharma's dev.to posts (dev.to/sharma07). Cards link to dev.to.
+   HOW TO PIN A POST: set  "pinned": true  on that post below (and false on
+   others, or pin more than one). Pinned posts always show first, with a
+   "📌 Pinned" badge, on the home page and the blog page. */
 window.POSTS = [
   {
     "slug": "i-built-a-jetpack-game-on-solana-where-the-ai-copilot-has-its-own-wallet-47h6",
@@ -8,6 +11,7 @@ window.POSTS = [
     "date": "2026-12-29",
     "readTime": "4 min read",
     "featured": true,
+    "pinned": false,
     "cover": "assets/img/covers/cover-1.svg",
     "tags": [
       "mlhacks",
@@ -26,6 +30,7 @@ window.POSTS = [
     "date": "2026-12-28",
     "readTime": "2 min read",
     "featured": false,
+    "pinned": false,
     "cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F08wjafsg60ls8juomtrf.gif",
     "tags": [
       "cybersecurity",
@@ -44,6 +49,7 @@ window.POSTS = [
     "date": "2026-12-28",
     "readTime": "2 min read",
     "featured": false,
+    "pinned": false,
     "cover": "assets/img/covers/cover-3.svg",
     "tags": [
       "nextjs",
@@ -62,6 +68,7 @@ window.POSTS = [
     "date": "2026-12-28",
     "readTime": "1 min read",
     "featured": false,
+    "pinned": false,
     "cover": "assets/img/covers/cover-4.svg",
     "tags": [
       "bugbounty",
@@ -80,6 +87,7 @@ window.POSTS = [
     "date": "2026-12-28",
     "readTime": "1 min read",
     "featured": false,
+    "pinned": false,
     "cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F651h0ur2159uig4u0xuj.png",
     "tags": [
       "opensource",
@@ -98,6 +106,7 @@ window.POSTS = [
     "date": "2026-12-27",
     "readTime": "2 min read",
     "featured": false,
+    "pinned": false,
     "cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fy3ywsz4pxxr4c02txw9g.png",
     "tags": [
       "gsoc",
@@ -116,6 +125,7 @@ window.POSTS = [
     "date": "2026-12-26",
     "readTime": "2 min read",
     "featured": false,
+    "pinned": true,
     "cover": "assets/img/covers/cover-1.svg",
     "tags": [
       "ai",
