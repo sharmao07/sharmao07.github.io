@@ -12,7 +12,7 @@ window.POSTS = [
     "readTime": "4 min read",
     "featured": true,
     "pinned": false,
-    "cover": "assets/img/covers/cover-1.svg",
+    "cover": "assets/img/covers/cover-solana.svg",
     "tags": [
       "mlhacks",
       "devchallenge",

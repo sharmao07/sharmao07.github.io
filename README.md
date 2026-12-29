@@ -23,6 +23,7 @@ Development, UI/UX Design.
 - [Issue Scout](https://first-pr-scout.vercel.app) — find open-source issues
   by language and difficulty, with a GSoC 2027 watchlist.
 - [QuotaHarvest](https://github.com/sharmao07/quotaharvest) — pack AI coding
+- Discord Bots — [Meow Bot](https://github.com/sharmao07/Meow-discord-bot) and [Meow autoresponder](https://github.com/sharmao07/Meow-autoresponder)
   tasks into expiring quota with a reserve and isolated branches.
 
 ## Writing

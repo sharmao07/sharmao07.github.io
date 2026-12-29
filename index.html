@@ -29,7 +29,7 @@
 
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="index.html" aria-label="Home — sharma"><span class="brand-mark">S</span></a>
+      <a class="brand" href="index.html" aria-label="Home — sharma"><span class="brand-mark"><svg viewBox="0 0 5 7" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1z"/></svg></span></a>
       <div class="header-spacer"></div>
       <nav class="top-nav" aria-label="Primary">
         <a href="#tools">Skills</a>
@@ -80,7 +80,7 @@
     <section class="social-panel" aria-label="Social links">
       <div class="hand-note-left" aria-hidden="true">
         <span>lets connect</span>
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6c14 2 24 11 26 28"/><path d="m24 30 8 5 4-9"/></svg>
+        <svg class="connect-arrow" viewBox="0 0 64 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5c24-2 44 6 55 27"/><path d="m45 29 13 5 1-14"/></svg>
       </div>
       <h2 class="sr-only">Social links</h2>
       <ul class="social-links">
@@ -134,20 +134,18 @@
     <section class="panel" id="services" data-cmdk-section="services" data-cmdk-label="What I build">
       <header class="panel-head">
         <h2 class="panel-title">What I build</h2>
-        <p class="panel-lead">Four things I keep coming back to: tools that remove one painful problem, open source anyone can start with, AI apps that actually run, and learning cyber security in public — one networking article a day.</p>
+        <p class="panel-lead">Tools for one painful problem, open source, AI apps, and learning cyber security in public.</p>
       </header>
 
       <article class="service">
         <div class="service-left">
           <p class="eyebrow"><span class="service-num">01</span> Developer tools</p>
-          <h3>Small tools for one painful problem</h3>
-          <p class="service-desc">I look for the annoying, repeated problem first, then build the smallest tool that removes it. No login walls, no setup guides, nothing to configure before it helps.</p>
+          <h3>Small tools, one painful problem</h3>
+          <p class="service-desc">No login walls, no setup before it helps.</p>
         </div>
         <div class="service-right">
-          <ul><li>QuotaHarvest — packs AI coding tasks into expiring quota with a 10% reserve, so a cutoff never leaves broken files on main</li><li>Isolated harvest/* branches keep experiments off your main branch</li><li>Ships as a CLI plus a SKILL.md your coding agent can follow</li></ul>
-          <p><strong>You get:</strong> A tool you can run in the terminal in under a minute.</p>
-          <p><strong>Proof:</strong> QuotaHarvest is open source on <a href="https://github.com/sharmao07/quotaharvest" target="_blank" rel="noopener noreferrer">GitHub</a>, with a FAQ written from real dev.to questions.</p>
-          <p><strong>Start with:</strong> Try QuotaHarvest on your next AI coding session</p>
+          <ul><li>QuotaHarvest — packs AI coding tasks into expiring quota with a 10% reserve</li><li>Isolated harvest/* branches keep experiments off main</li></ul>
+          <p><strong>Proof:</strong> Open source on <a href="https://github.com/sharmao07/quotaharvest" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
           <p class="tools-line"><strong>Tools:</strong> JavaScript · TypeScript · Node.js · CLI design</p>
         </div>
       </article>
@@ -156,13 +154,11 @@
         <div class="service-left">
           <p class="eyebrow"><span class="service-num">02</span> Open source</p>
           <h3>Finding and shipping contributions</h3>
-          <p class="service-desc">Starting in open source is confusing: thousands of repos, unclear issues, no idea where you fit. I build for that first step, and contribute myself.</p>
+          <p class="service-desc">Built for the confusing first step — and I contribute myself.</p>
         </div>
         <div class="service-right">
-          <ul><li>Issue Scout — search live GitHub issues by language and difficulty, with a private shortlist</li><li>GSoC 2027 watchlist so you find your organisation months early</li><li>Merged PRs in community projects, including three in TryCatch</li></ul>
-          <p><strong>You get:</strong> A live site that finds your first issue, plus public merged work you can read.</p>
-          <p><strong>Proof:</strong> <a href="https://first-pr-scout.vercel.app" target="_blank" rel="noopener noreferrer">Issue Scout</a> searches real GitHub issues; my merged PRs are public.</p>
-          <p><strong>Start with:</strong> Search Issue Scout for your first issue</p>
+          <ul><li>Issue Scout — live GitHub issues by language and difficulty, private shortlist</li><li>GSoC 2027 watchlist; merged PRs in community projects, including TryCatch</li></ul>
+          <p><strong>Proof:</strong> <a href="https://first-pr-scout.vercel.app" target="_blank" rel="noopener noreferrer">Issue Scout</a> searches real GitHub issues.</p>
           <p class="tools-line"><strong>Tools:</strong> Next.js · React · GitHub API · TypeScript</p>
         </div>
       </article>
@@ -171,13 +167,11 @@
         <div class="service-left">
           <p class="eyebrow"><span class="service-num">03</span> AI applications</p>
           <h3>AI projects that actually run</h3>
-          <p class="service-desc">Not demos that break on the second click. I build AI features into real apps: bots people use, native macOS tools, and web apps with APIs behind them.</p>
+          <p class="service-desc">Bots people use, native macOS tools, web apps with real APIs.</p>
         </div>
         <div class="service-right">
-          <ul><li>AI powered projects and Discord bots</li><li>Native macOS applications with SwiftUI and AppKit</li><li>Web applications with React, Next.js and real databases</li></ul>
-          <p><strong>You get:</strong> Working apps built end to end, from idea to something people can use.</p>
-          <p><strong>Proof:</strong> Public code and contributions on <a href="https://github.com/sharmao07" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
-          <p><strong>Start with:</strong> Browse the repos on GitHub</p>
+          <ul><li>AI powered projects and Discord bots</li><li>Native macOS apps with SwiftUI and AppKit</li></ul>
+          <p><strong>Proof:</strong> Public code on <a href="https://github.com/sharmao07" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
           <p class="tools-line"><strong>Tools:</strong> Python · TypeScript · Swift · APIs · UI/UX</p>
         </div>
       </article>
@@ -186,20 +180,17 @@
         <div class="service-left">
           <p class="eyebrow"><span class="service-num">04</span> Cyber security</p>
           <h3>Learning networking in public</h3>
-          <p class="service-desc">I am a complete beginner in cyber security, starting where it actually starts: networking. One topic a day, researched properly, written in plain words.</p>
+          <p class="service-desc">Complete beginner, starting with networking. One topic a day, in plain words.</p>
         </div>
         <div class="service-right">
-          <ul><li>Day 1: ARP spoofing — why your laptop trusts strangers on Wi-Fi</li><li>Every article cross-posted to dev.to, Medium, Hashnode and daily.dev</li><li>Bug bounty learning: reading real reports and program rules first</li></ul>
-          <p><strong>You get:</strong> A daily writing streak that doubles as honest study notes.</p>
-          <p><strong>Proof:</strong> The ARP spoofing article is live on <a href="https://dev.to/sharma07/your-laptop-trusts-strangers-how-arp-spoofing-tricks-your-wi-fi-fc9" target="_blank" rel="noopener noreferrer">dev.to</a> and three other platforms.</p>
-          <p><strong>Start with:</strong> Read Day 1, then follow the series</p>
+          <ul><li>Day 1: ARP spoofing — why your laptop trusts strangers on Wi-Fi</li><li>Cross-posted to dev.to, Medium, Hashnode and daily.dev</li></ul>
+          <p><strong>Proof:</strong> Day 1 is live on <a href="https://dev.to/sharma07/your-laptop-trusts-strangers-how-arp-spoofing-tricks-your-wi-fi-fc9" target="_blank" rel="noopener noreferrer">dev.to</a>.</p>
           <p class="tools-line"><strong>Tools:</strong> Networking · Security · Writing</p>
         </div>
       </article>
 
       <div class="broader">
-        <h3>Want to see the code?</h3>
-        <p>Everything above is public. Read the repos, try the tools, or follow the daily networking series.</p>
+        <p>Everything above is public — read the repos or try the tools.</p>
         <div class="broader-actions">
           <a class="btn btn-dark" href="#contact">Contact</a>
           <a class="btn btn-ghost" href="https://x.com/sharmao_07" target="_blank" rel="noopener noreferrer">or say hi on X</a>
@@ -229,8 +220,8 @@
         <li class="tool"><img src="assets/img/tools/apis.svg" alt="" width="28" height="28" loading="lazy"><span>APIs</span></li>
         <li class="tool"><img src="assets/img/tools/databases.svg" alt="" width="28" height="28" loading="lazy"><span>Databases</span></li>
         <li class="tool"><img src="assets/img/tools/git.svg" alt="" width="28" height="28" loading="lazy"><span>Git / GitHub</span></li>
-        <li class="tool"><img src="assets/img/tools/ui.svg" alt="" width="28" height="28" loading="lazy"><span>User Interface Design</span></li>
-        <li class="tool"><img src="assets/img/tools/software.svg" alt="" width="28" height="28" loading="lazy"><span>Software Development</span></li>
+        <li class="tool tool--stack"><img src="assets/img/tools/ui.svg" alt="" width="28" height="28" loading="lazy"><span>User Interface Design</span></li>
+        <li class="tool tool--stack"><img src="assets/img/tools/software.svg" alt="" width="28" height="28" loading="lazy"><span>Software Development</span></li>
         <li class="tool"><img src="assets/img/tools/ux.svg" alt="" width="28" height="28" loading="lazy"><span>UI/UX Design</span></li>
       </ul>
     </section>
@@ -240,13 +231,13 @@
     <!-- ============================ PROJECTS ============================ -->
     <section class="panel" id="projects" data-cmdk-section="projects" data-cmdk-label="Some projects">
       <header class="panel-head" style="padding-bottom: 0">
-        <h2 class="panel-title">Some projects <span class="count">(2)</span></h2>
+        <h2 class="panel-title">Some projects <span class="count">(3)</span></h2>
       </header>
 
       <div class="projects-list" data-projects>
 
         <article class="project-card reveal" id="project-issue-scout">
-          <div class="project-cover"><img src="assets/img/projects/project-2.svg" alt="Issue Scout preview" width="1200" height="675"></div>
+          <div class="project-cover"><img src="assets/img/projects/issue-scout.svg" alt="Issue Scout homepage screenshot" width="1000" height="542"></div>
           <div class="project-body">
             <div class="project-head">
               <span class="project-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
@@ -258,8 +249,7 @@
           </div>
         </article>
 
-        <article class="project-card reveal" id="project-quotaharvest">
-          <div class="project-cover"><img src="assets/img/projects/project-3.svg" alt="QuotaHarvest preview" width="1200" height="675"></div>
+        <article class="project-card project-card--no-cover reveal" id="project-quotaharvest">
           <div class="project-body">
             <div class="project-head">
               <span class="project-logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></span>
@@ -268,6 +258,20 @@
             <p class="project-desc">Zero-dependency Node CLI that packs AI coding tasks into expiring quota with a safety reserve and isolated branches, so a quota cutoff never leaves broken files on main.</p>
             <ul class="project-points"><li>Keeps a 10% reserve so the agent can always wrap up cleanly.</li><li>Runs each harvest on an isolated harvest/* branch, never on main.</li><li>Ships as a CLI plus a SKILL.md your coding agent can follow.</li></ul>
             <div class="tags"><span class="tag">Node.js</span><span class="tag">CLI</span><span class="tag">AI Agents</span></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" id="project-discord-bots">
+          <div class="project-cover"><img src="assets/img/projects/discord-bots.svg" alt="Meow Bot Discord profile" width="900" height="521"></div>
+          <div class="project-body">
+            <div class="project-head">
+              <span class="project-logo"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.3 4.4A19.8 19.8 0 0 0 15.4 3l-.2.4a18 18 0 0 1 4.5 2.3 15.6 15.6 0 0 0-13.4 0A18 18 0 0 1 10.8 3.4L10.6 3a19.7 19.7 0 0 0-4.9 1.5A20.4 20.4 0 0 0 2.2 18a19.9 19.9 0 0 0 6 3l.5-.7a12.9 12.9 0 0 1-2-1l.5-.4a14.2 14.2 0 0 0 12.2 0l.5.4a12.9 12.9 0 0 1-2 1l.5.7a19.8 19.8 0 0 0 6-3 20.3 20.3 0 0 0-3.6-13.6ZM8.7 15.3c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Zm6.6 0c-1.2 0-2.1-1.1-2.1-2.4s.9-2.4 2.1-2.4 2.2 1.1 2.1 2.4c0 1.3-.9 2.4-2.1 2.4Z"/></svg></span>
+              <a class="project-name" href="https://github.com/sharmao07/Meow-discord-bot" target="_blank" rel="noopener noreferrer">Discord Bots <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+            </div>
+            <p class="project-desc">Meow Bot keeps servers lively with interactive engagement, slash commands and dynamic media. Its autoresponder companion auto-reacts to words with emoji set by staff.</p>
+            <ul class="project-points"><li>Meow Bot — interactive server engagement, slash commands, dynamic media.</li><li>Meow autoresponder — auto-reacts to trigger words with staff-set emoji.</li></ul>
+            <p class="project-links"><a href="https://github.com/sharmao07/Meow-discord-bot" target="_blank" rel="noopener noreferrer">Meow Bot on GitHub ↗</a><a href="https://github.com/sharmao07/Meow-autoresponder" target="_blank" rel="noopener noreferrer">Autoresponder on GitHub ↗</a></p>
+            <div class="tags"><span class="tag">Discord</span><span class="tag">Python</span><span class="tag">Bots</span><span class="tag">Automation</span></div>
           </div>
         </article>
       </div>
@@ -395,7 +399,7 @@
 
     <footer class="site-footer">
       <div class="footer-left">
-        <span class="brand-mark brand-mark--sm" aria-hidden="true">S</span>
+        <span class="brand-mark brand-mark--sm" aria-hidden="true"><svg viewBox="0 0 5 7" aria-hidden="true" focusable="false"><path fill="currentColor" d="M1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM0 1h1v1h-1zM0 2h1v1h-1zM1 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 4h1v1h-1zM4 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1z"/></svg></span>
         <span class="footer-copy">© <span data-year>2026</span> sharma</span>
       </div>
       <div class="footer-right">
