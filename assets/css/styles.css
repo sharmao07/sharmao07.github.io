@@ -1140,8 +1140,17 @@ img, svg { display: block; }
   overflow: hidden;
   padding-top: 56px;
 }
-.skyline-wrap img { width: 100%; height: auto; min-height: 180px; object-fit: cover; object-position: bottom; }
-.dark .skyline-wrap img { filter: invert(1); opacity: 0.9; }
+.footer-wordmark { display: block; width: 100%; height: auto; }
+.footer-wordmark text {
+  font-family: var(--font-sans);
+  font-size: 300px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  fill: none;
+  stroke: var(--fg);
+  stroke-width: 1.6;
+  opacity: 0.42;
+}
 
 @media (max-width: 639px) {
   .footer-copy { max-width: 44vw; }
