@@ -1593,3 +1593,20 @@ img, svg { display: block; }
 .muted { color: var(--muted); }
 
 .pinned-badge { font-weight: 600; color: var(--accent, inherit); white-space: nowrap; }
+
+/* ---------- hero art containment + social highlight (2026-12-29) ---------- */
+.hero-art { right: 16px; width: 560px; max-width: calc(100% - 32px); cursor: default; }
+.hero-art svg { overflow: hidden; }
+.hero-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.icon-tile--primary { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.icon-tile--primary:hover { background: var(--fg-soft); border-color: var(--fg-soft); }
+.social-links { flex-wrap: wrap; }
+.service-num { font-family: var(--font-mono); opacity: 0.55; margin-right: 6px; }
+.service { transition: background-color 0.15s ease; }
+.service:hover { background: var(--surface-2); }
+@media (max-width: 639px) {
+  .hero-art { right: 8px; max-width: calc(100% - 16px); }
+  .top-nav { gap: 10px; }
+  .top-nav a { font-size: 13px; }
+  .search-trigger span, .search-trigger kbd { display: none; }
+}

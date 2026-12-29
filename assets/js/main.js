@@ -1,6 +1,6 @@
 /* ==========================================================================
    Portfolio — interactions
-   Theme toggle · live clock · hero tilt + sound · command palette ·
+   Theme toggle · live clock · hero tilt · command palette ·
    show-more lists · experience collapse · contact form · reveal on scroll
    ========================================================================== */
 
@@ -69,29 +69,7 @@
     setInterval(tick, 15000);
   }
 
-  /* ---------------- hero art: tilt + click sound ---------------- */
-
-  let audioCtx = null;
-  function blip(freq = 520) {
-    try {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return;
-      audioCtx = audioCtx || new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const t = audioCtx.currentTime;
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, t);
-      osc.frequency.exponentialRampToValueAtTime(freq * 0.6, t + 0.11);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.06, t + 0.012);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
-      osc.connect(gain).connect(audioCtx.destination);
-      osc.start(t);
-      osc.stop(t + 0.18);
-    } catch (_) {}
-  }
+  /* ---------------- hero art: cursor tilt ---------------- */
 
   function initHero() {
     const art = $('[data-hero-art]');
@@ -111,15 +89,6 @@
       }, { passive: true });
       document.addEventListener('pointerleave', () => { tilt.style.transform = ''; });
     }
-
-    art.addEventListener('click', () => {
-      art.classList.add('is-pressed');
-      blip(560);
-      window.setTimeout(() => art.classList.remove('is-pressed'), 130);
-    });
-    art.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); art.click(); }
-    });
   }
 
   /* ---------------- show more ---------------- */
@@ -420,5 +389,5 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 
-  window.Portfolio = { blip };
+  window.Portfolio = {};
 })();
