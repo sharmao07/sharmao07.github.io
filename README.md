@@ -6,20 +6,24 @@ Development | AI Applications & Swift.
 Student and independent software developer interested in computer science,
 cyber security and artificial intelligence. Learning independently through
 documentation, freeCodeCamp, MIT OpenCourseWare and Harvard's CS50x, and
-publishing one beginner networking article a day.
+publishing one beginner networking article a day. I enjoy taking an idea,
+understanding the problem behind it, and turning it into something people
+can actually use.
+
+Experience: Software Development Intern at Surfcash (Sep 2024 – Jan 2025,
+remote). Education: Harvard CS50x (2026), freeCodeCamp Legacy Python for
+Everybody (Jan–Apr 2025). Top skills: User Interface Design, Software
+Development, UI/UX Design.
 
 **Live:** https://sharmao07.github.io/portfolio/
 
 ## Projects
 
-- [Deploy Fixer](https://deploy-fixer-blush.vercel.app) — paste a failed
   Vercel/Next.js/Supabase deploy error, get the fix in simple words.
 - [Issue Scout](https://first-pr-scout.vercel.app) — find open-source issues
   by language and difficulty, with a GSoC 2027 watchlist.
 - [QuotaHarvest](https://github.com/sharmao07/quotaharvest) — pack AI coding
   tasks into expiring quota with a reserve and isolated branches.
-- [CYBER NOVA](https://github.com/sharmao07/cyber-nova-solana) — Solana
-  jetpack game with an autonomous AI copilot.
 
 ## Writing
 
