@@ -187,23 +187,22 @@
       const email = String(data.get('email') || '').trim();
       const message = String(data.get('message') || '').trim();
 
-      if (!name || !email || !message) {
-        showStatus(status, 'Please fill in your name, email, and a short message.', true);
+      if (!name || !message) {
+        showStatus(status, 'Please add your name and a short message.', true);
         return;
       }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showStatus(status, 'That email address doesn\u2019t look right. Mind checking it?', true);
+      if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showStatus(status, 'That email address doesn\u2019t look right. Mind checking it, or leave it blank?', true);
         return;
       }
 
-      /* Static site: open the visitor's mail client with the message prefilled.
-         Swap this for a form endpoint (Formspree, Basin, Resend…) when ready. */
-      const to = form.getAttribute('data-contact-email') || 'hello@yourdomain.com';
-      const subject = encodeURIComponent(`Project inquiry from ${name}${topicInput && topicInput.value ? ` — ${topicInput.value}` : ''}`);
-      const body = encodeURIComponent(`${message}\n\n— ${name} (${email})`);
-      window.location.href = `mailto:${to}?subject=${subject}&body=${body}`;
+      /* No public email: hand the message to X with the text prefilled.
+         GitHub (github.com/sharmao07) is the other way to reach sharma. */
+      const topic = topicInput && topicInput.value ? ` [${topicInput.value}]` : '';
+      const text = encodeURIComponent(`Hi @sharmao_07${topic} — ${message} — ${name}`);
+      window.open(`https://x.com/intent/tweet?text=${text}`, '_blank', 'noopener');
 
-      showStatus(status, 'Thanks! Your email app should open with the message ready to send.', false);
+      showStatus(status, 'Thanks! X should open with your message ready to post. You can also reach me on GitHub: github.com/sharmao07', false);
       form.reset();
       $$('.chip', form).forEach((c) => c.setAttribute('aria-pressed', 'false'));
       if (topicInput) topicInput.value = '';

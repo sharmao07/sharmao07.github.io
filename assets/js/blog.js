@@ -125,7 +125,7 @@
     const post = ordered.find((p) => p.slug === slug) || ordered[0];
     if (!post) { window.location.replace('blog.html'); return; }
 
-    document.title = `${post.title} — Sharma`;
+    document.title = `${post.title} — sharma`;
     const set = (sel, value) => { const el = $(sel); if (el) el.textContent = value; };
 
     set('[data-post-category]', post.category);
@@ -134,7 +134,7 @@
     set('[data-post-desc]', post.description);
     set('[data-post-date]', fmtDate(post.date));
     const bylineAuthor = $('[data-post-author]');
-    if (bylineAuthor) bylineAuthor.textContent = (window.SITE && window.SITE.name) || 'Sharma';
+    if (bylineAuthor) bylineAuthor.textContent = (window.SITE && window.SITE.name) || 'sharma';
 
     const heroImg = $('[data-post-hero]');
     if (heroImg) { heroImg.src = post.cover; heroImg.alt = ''; }
