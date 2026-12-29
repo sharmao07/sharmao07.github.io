@@ -1140,16 +1140,10 @@ img, svg { display: block; }
   overflow: hidden;
   padding-top: 56px;
 }
-.footer-wordmark { display: block; width: 100%; height: auto; }
-.footer-wordmark text {
-  font-family: var(--font-sans);
-  font-size: 300px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
-  fill: none;
-  stroke: var(--fg);
-  stroke-width: 1.6;
-  opacity: 0.42;
+.footer-wordmark { display: block; width: 100%; height: auto; margin-bottom: -1.4%; }
+.footer-wordmark path {
+  fill: var(--fg);
+  opacity: 0.32;
 }
 
 @media (max-width: 639px) {
