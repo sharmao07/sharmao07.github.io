@@ -77,18 +77,18 @@
       if (featured) {
         featuredRoot.hidden = false;
         featuredRoot.innerHTML = `
-          <a class="featured-cover" href="post.html?slug=${encodeURIComponent(featured.slug)}" aria-label="${esc(featured.title)}">
+          <a class="featured-cover" href="${esc(featured.url || 'post.html?slug='+encodeURIComponent(featured.slug))}" target="_blank" rel="noopener noreferrer" aria-label="${esc(featured.title)}">
             <img src="${esc(featured.cover)}" alt="" loading="lazy">
           </a>
           <div class="featured-body">
             <span class="eyebrow-accent">Featured</span>
-            <h2 class="featured-title"><a href="post.html?slug=${encodeURIComponent(featured.slug)}">${esc(featured.title)}</a></h2>
+            <h2 class="featured-title"><a href="${esc(featured.url || 'post.html?slug='+encodeURIComponent(featured.slug))}" target="_blank" rel="noopener noreferrer">${esc(featured.title)}</a></h2>
             <p class="featured-desc">${esc(featured.description)}</p>
             <p class="post-meta">
               <span class="cat">${esc(featured.category)}</span><span class="sep">/</span>${fmtDateUpper(featured.date)}<span class="sep">/</span>
               <span class="read">${esc(featured.readTime)}</span>
             </p>
-            <a class="featured-more" href="post.html?slug=${encodeURIComponent(featured.slug)}">Read the article <span aria-hidden="true">→</span></a>
+            <a class="featured-more" href="${esc(featured.url || 'post.html?slug='+encodeURIComponent(featured.slug))}" target="_blank" rel="noopener noreferrer">Read the article <span aria-hidden="true">→</span></a>
           </div>`;
       } else {
         featuredRoot.hidden = true;
@@ -97,14 +97,14 @@
 
       listRoot.innerHTML = rest.map((post) => `
         <article class="post-row">
-          <a class="post-row-cover" href="post.html?slug=${encodeURIComponent(post.slug)}" tabindex="-1" aria-hidden="true">
+          <a class="post-row-cover" href="${esc(post.url || 'post.html?slug='+encodeURIComponent(post.slug))}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
             <img src="${esc(post.cover)}" alt="" loading="lazy">
           </a>
           <div>
             <p class="post-meta">
               <span class="cat">${esc(post.category)}</span><span class="sep">/</span>${fmtDateUpper(post.date)}<span class="sep">/</span>${esc(post.readTime.toUpperCase())}
             </p>
-            <h3 class="post-row-title"><a href="post.html?slug=${encodeURIComponent(post.slug)}">${esc(post.title)}</a></h3>
+            <h3 class="post-row-title"><a href="${esc(post.url || 'post.html?slug='+encodeURIComponent(post.slug))}" target="_blank" rel="noopener noreferrer">${esc(post.title)}</a></h3>
             <p class="post-row-desc">${esc(post.description)}</p>
           </div>
         </article>`).join('');
@@ -214,10 +214,10 @@
     const latest = sortedPosts().slice(0, 6);
     root.innerHTML = latest.map((post) => `
       <article class="card">
-        <a class="card-cover" href="post.html?slug=${encodeURIComponent(post.slug)}" tabindex="-1" aria-hidden="true">
+        <a class="card-cover" href="${esc(post.url || 'post.html?slug='+encodeURIComponent(post.slug))}" target="_blank" rel="noopener noreferrer" tabindex="-1" aria-hidden="true">
           <img src="${esc(post.cover)}" alt="" width="1200" height="675">
         </a>
-        <h3 class="card-title"><a href="post.html?slug=${encodeURIComponent(post.slug)}">${esc(post.title)}</a></h3>
+        <h3 class="card-title"><a href="${esc(post.url || 'post.html?slug='+encodeURIComponent(post.slug))}" target="_blank" rel="noopener noreferrer">${esc(post.title)}</a></h3>
         <p class="card-date">${fmtDate(post.date)}</p>
       </article>`).join('');
 

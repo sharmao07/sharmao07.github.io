@@ -1,64 +1,129 @@
-/* ==========================================================================
-   Writing — real posts only. Every page (home, blog, post) reads from
-   window.POSTS. `body` is an HTML string rendered inside .post-content.
-   ========================================================================== */
-
+/* Writing — sharma's dev.to posts (dev.to/sharma07). Cards link to dev.to. */
 window.POSTS = [
   {
-    slug: 'your-laptop-trusts-strangers-arp-spoofing',
-    title: 'Your Laptop Trusts Strangers: How ARP Spoofing Tricks Your Wi-Fi',
-    description:
-      'Day 1 of learning networking for cyber security. ARP has no verification, so anyone on the same Wi-Fi can answer for the router and your laptop just believes them.',
-    category: 'Networking',
-    date: '2026-12-28',
-    readTime: '4 min read',
-    featured: true,
-    cover: 'assets/img/covers/cover-1.svg',
-    tags: ['Cyber Security', 'Networking', 'Beginners'],
-    body: `
-      <p>I'm a complete beginner learning cyber security, starting with networking. This is Day 1 of posting one article a day about what I research.</p>
-      <p>Say you're working from a café. Your laptop needs to talk to the router, so it asks everyone on the network: who has 192.168.1.1? The router is supposed to answer with its MAC address. Your laptop saves that answer in a small table called the ARP cache and starts sending traffic there.</p>
-      <p>The problem is that ARP never checks who answered. Anyone on the same Wi-Fi can reply first and say, that's me, send it to my MAC address. Then they keep replying, so your laptop keeps believing them. Your traffic goes to them first, then to the router. Your internet still works. Pages load fine. You would never notice anything from your side.</p>
-      <h2>Why it still works</h2>
-      <p>This protocol is from 1982. Networks back then were small, and everyone on them was trusted, so nobody built in any verification. We still use it today, on every café and airport Wi-Fi.</p>
-      <h2>Can they read your passwords?</h2>
-      <p>Mostly no, because HTTPS encrypts what you send. They can see that you opened your bank's website, but not your password or your balance. What they can see is which sites you visit, and anything you send over plain HTTP. ARP spoofing on its own usually isn't the full attack. It's how an attacker gets into position for the next step.</p>
-      <h2>Try it yourself</h2>
-      <p>You can look at the table your own device trusts. Open a terminal and run:</p>
-      <pre><code>arp -a</code></pre>
-      <p>That list of IP and MAC pairs is what your laptop believes without asking questions. One wrong line in it and your traffic takes a detour through someone else's device.</p>
-      <h2>Read it everywhere</h2>
-      <ul>
-        <li><a href="https://dev.to/sharma07/your-laptop-trusts-strangers-how-arp-spoofing-tricks-your-wi-fi-fc9" target="_blank" rel="noopener noreferrer">dev.to</a> (original)</li>
-        <li><a href="https://sharmao07.medium.com/your-laptop-trusts-strangers-how-arp-spoofing-tricks-your-wi-fi-9026895c0c41" target="_blank" rel="noopener noreferrer">Medium</a></li>
-        <li><a href="https://sharmao07.hashnode.dev/your-laptop-trusts-strangers-how-arp-spoofing-tricks-your-wi-fi" target="_blank" rel="noopener noreferrer">Hashnode</a></li>
-        <li><a href="https://daily.dev/posts/3uocjt6js" target="_blank" rel="noopener noreferrer">daily.dev</a></li>
-      </ul>
-      <blockquote>A lot of attacks don't break strong security. They abuse old trust.</blockquote>
-    `,
+    "slug": "i-built-a-jetpack-game-on-solana-where-the-ai-copilot-has-its-own-wallet-47h6",
+    "title": "I built a jetpack game on Solana where the AI copilot has its own wallet",
+    "description": "This is a submission for the MLH x DEV Writing Challenge           What I Built   I built CYBER NOVA,...",
+    "category": "Mlhacks",
+    "date": "2026-12-29",
+    "readTime": "4 min read",
+    "featured": true,
+    "cover": "assets/img/covers/cover-1.svg",
+    "tags": [
+      "mlhacks",
+      "devchallenge",
+      "hackathon",
+      "solana"
+    ],
+    "url": "https://dev.to/sharma07/i-built-a-jetpack-game-on-solana-where-the-ai-copilot-has-its-own-wallet-47h6",
+    "body": "<p>This is a submission for the MLH x DEV Writing Challenge           What I Built   I built CYBER NOVA,...</p><p><a href=\"https://dev.to/sharma07/i-built-a-jetpack-game-on-solana-where-the-ai-copilot-has-its-own-wallet-47h6\" target=\"_blank\" rel=\"noopener noreferrer\">Read the full post on dev.to →</a></p>"
   },
   {
-    slug: 'learning-networking-in-public',
-    title: 'Learning networking in public, one article a day',
-    description:
-      'I am a complete beginner learning cyber security, starting with networking. Every day I research one topic and publish what I learned.',
-    category: 'Series',
-    date: '2026-12-29',
-    readTime: '2 min read',
-    cover: 'assets/img/covers/cover-2.svg',
-    tags: ['Networking', 'Learning in Public', 'Cyber Security'],
-    body: `
-      <p>I'm learning cyber security from zero, and I'm starting with networking because everything else sits on top of it.</p>
-      <p>The plan is simple. Every day I pick one beginner networking topic, research it properly, write down everything I learned in my own words, and publish it. Day 1 was ARP spoofing. DNS is next.</p>
-      <h2>Where to follow along</h2>
-      <ul>
-        <li><a href="https://dev.to/sharma07" target="_blank" rel="noopener noreferrer">dev.to</a> — every article lands here first</li>
-        <li><a href="https://sharmao07.hashnode.dev" target="_blank" rel="noopener noreferrer">Hashnode</a> — My builds</li>
-        <li><a href="https://medium.com/@sharmao07" target="_blank" rel="noopener noreferrer">Medium</a></li>
-        <li><a href="https://daily.dev/sharmao07" target="_blank" rel="noopener noreferrer">daily.dev</a></li>
-        <li><a href="https://x.com/sharmao_07" target="_blank" rel="noopener noreferrer">X</a> — thread version of each article</li>
-      </ul>
-      <p>If you're also starting out, which topic made networking click for you?</p>
-    `,
+    "slug": "your-laptop-trusts-strangers-how-arp-spoofing-tricks-your-wi-fi-fc9",
+    "title": "Your Laptop Trusts Strangers: How ARP Spoofing Tricks Your Wi-Fi",
+    "description": "I'm learning networking for cybersecurity. ARP spoofing was the first topic that made me stop and...",
+    "category": "Cybersecurity",
+    "date": "2026-12-28",
+    "readTime": "2 min read",
+    "featured": false,
+    "cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F08wjafsg60ls8juomtrf.gif",
+    "tags": [
+      "cybersecurity",
+      "networking",
+      "beginners",
+      "security"
+    ],
+    "url": "https://dev.to/sharma07/your-laptop-trusts-strangers-how-arp-spoofing-tricks-your-wi-fi-fc9",
+    "body": "<p>I'm learning networking for cybersecurity. ARP spoofing was the first topic that made me stop and...</p><p><a href=\"https://dev.to/sharma07/your-laptop-trusts-strangers-how-arp-spoofing-tricks-your-wi-fi-fc9\" target=\"_blank\" rel=\"noopener noreferrer\">Read the full post on dev.to →</a></p>"
   },
+  {
+    "slug": "your-app-works-on-localhost-but-fails-on-vercel-i-made-a-tool-that-reads-the-error-for-you-39hg",
+    "title": "Your app works on localhost but fails on Vercel. I made a tool that reads the error for you",
+    "description": "Every beginner hits this moment.  Your app works perfectly on your laptop. You push it to Vercel. Red...",
+    "category": "Nextjs",
+    "date": "2026-12-28",
+    "readTime": "2 min read",
+    "featured": false,
+    "cover": "assets/img/covers/cover-3.svg",
+    "tags": [
+      "nextjs",
+      "webdev",
+      "opensource",
+      "github"
+    ],
+    "url": "https://dev.to/sharma07/your-app-works-on-localhost-but-fails-on-vercel-i-made-a-tool-that-reads-the-error-for-you-39hg",
+    "body": "<p>Every beginner hits this moment.  Your app works perfectly on your laptop. You push it to Vercel. Red...</p><p><a href=\"https://dev.to/sharma07/your-app-works-on-localhost-but-fails-on-vercel-i-made-a-tool-that-reads-the-error-for-you-39hg\" target=\"_blank\" rel=\"noopener noreferrer\">Read the full post on dev.to →</a></p>"
+  },
+  {
+    "slug": "found-a-high-severity-github-vulnerability-but-hackerone-id-verification-locked-me-out-for-30-days-3okg",
+    "title": "Found a high-severity GitHub vulnerability, but HackerOne ID verification locked me out for 30 days.",
+    "description": "I was trying out GitHub's bug bounty program and found a high severity vulnerability. However, when I...",
+    "category": "Bugbounty",
+    "date": "2026-12-28",
+    "readTime": "1 min read",
+    "featured": false,
+    "cover": "assets/img/covers/cover-4.svg",
+    "tags": [
+      "bugbounty",
+      "github",
+      "security",
+      "discuss"
+    ],
+    "url": "https://dev.to/sharma07/found-a-high-severity-github-vulnerability-but-hackerone-id-verification-locked-me-out-for-30-days-3okg",
+    "body": "<p>I was trying out GitHub's bug bounty program and found a high severity vulnerability. However, when I...</p><p><a href=\"https://dev.to/sharma07/found-a-high-severity-github-vulnerability-but-hackerone-id-verification-locked-me-out-for-30-days-3okg\" target=\"_blank\" rel=\"noopener noreferrer\">Read the full post on dev.to →</a></p>"
+  },
+  {
+    "slug": "just-wrapped-up-my-2026-github-contributions-graph-currently-on-a-63-day-ongoing-streak-2ec1",
+    "title": "Just wrapped up my 2026 GitHub contributions graph — currently on a 63 day ongoing streak! 🔥",
+    "description": "A few things I actually learned from keeping the graph green every day:   Small daily progress beats...",
+    "category": "Opensource",
+    "date": "2026-12-28",
+    "readTime": "1 min read",
+    "featured": false,
+    "cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F651h0ur2159uig4u0xuj.png",
+    "tags": [
+      "opensource",
+      "github",
+      "productivity",
+      "webdev"
+    ],
+    "url": "https://dev.to/sharma07/just-wrapped-up-my-2026-github-contributions-graph-currently-on-a-63-day-ongoing-streak-2ec1",
+    "body": "<p>A few things I actually learned from keeping the graph green every day:   Small daily progress beats...</p><p><a href=\"https://dev.to/sharma07/just-wrapped-up-my-2026-github-contributions-graph-currently-on-a-63-day-ongoing-streak-2ec1\" target=\"_blank\" rel=\"noopener noreferrer\">Read the full post on dev.to →</a></p>"
+  },
+  {
+    "slug": "issue-scout-a-gsoc-2027-watchlist-and-open-source-contribution-finder-i-built-as-a-beginner-acp",
+    "title": "Issue Scout: a GSoC 2027 watchlist and open source contribution finder I built as a beginner",
+    "description": "I wanted to contribute to open source, but I had no idea where to start. GitHub has millions of...",
+    "category": "Gsoc",
+    "date": "2026-12-27",
+    "readTime": "2 min read",
+    "featured": false,
+    "cover": "https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fy3ywsz4pxxr4c02txw9g.png",
+    "tags": [
+      "gsoc",
+      "opensource",
+      "nextjs",
+      "beginners"
+    ],
+    "url": "https://dev.to/sharma07/issue-scout-a-gsoc-2027-watchlist-and-open-source-contribution-finder-i-built-as-a-beginner-acp",
+    "body": "<p>I wanted to contribute to open source, but I had no idea where to start. GitHub has millions of...</p><p><a href=\"https://dev.to/sharma07/issue-scout-a-gsoc-2027-watchlist-and-open-source-contribution-finder-i-built-as-a-beginner-acp\" target=\"_blank\" rel=\"noopener noreferrer\">Read the full post on dev.to →</a></p>"
+  },
+  {
+    "slug": "how-i-stopped-my-coding-agent-from-leaving-broken-files-on-main-when-quota-runs-out-29fn",
+    "title": "How I Stopped My Coding Agent From Leaving Broken Files on Main When Quota Runs Out",
+    "description": "Every week my AI coding quota ends up one of two ways: 30 to 50% expires unused, or a loop starts a...",
+    "category": "Ai",
+    "date": "2026-12-26",
+    "readTime": "2 min read",
+    "featured": false,
+    "cover": "assets/img/covers/cover-1.svg",
+    "tags": [
+      "ai",
+      "cli",
+      "opensource",
+      "productivity"
+    ],
+    "url": "https://dev.to/sharma07/how-i-stopped-my-coding-agent-from-leaving-broken-files-on-main-when-quota-runs-out-29fn",
+    "body": "<p>Every week my AI coding quota ends up one of two ways: 30 to 50% expires unused, or a loop starts a...</p><p><a href=\"https://dev.to/sharma07/how-i-stopped-my-coding-agent-from-leaving-broken-files-on-main-when-quota-runs-out-29fn\" target=\"_blank\" rel=\"noopener noreferrer\">Read the full post on dev.to →</a></p>"
+  }
 ];

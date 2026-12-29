@@ -261,7 +261,7 @@
           label: post.title,
           hint: post.category,
           icon: ICONS.post,
-          href: `post.html?slug=${encodeURIComponent(post.slug)}`,
+          href: (post.url || `post.html?slug=${encodeURIComponent(post.slug)}`),
         });
       });
     }
