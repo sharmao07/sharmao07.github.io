@@ -397,6 +397,35 @@
     return String(str).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   }
 
+
+  /* ---------------- view counter (GoatCounter) ---------------- */
+
+  function formatCount(n) {
+    if (n >= 1e6) return (n / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+    if (n >= 1e3) return (n / 1e3).toFixed(1).replace(/\.0$/, '') + 'k';
+    return String(n);
+  }
+
+  function initViewCount() {
+    const pill = $('[data-view-count]');
+    if (!pill || !window.fetch) return;
+    const num = $('[data-view-count-num]', pill);
+    function refresh() {
+      fetch('https://sharmao07.goatcounter.com/counter/TOTAL.json', { cache: 'no-store' })
+        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
+        .then((d) => {
+          const n = parseInt(String(d.count).replace(/[^0-9]/g, ''), 10);
+          if (isNaN(n)) return;
+          num.textContent = formatCount(n);
+          pill.title = 'Total views: ' + n.toLocaleString('en-US');
+          pill.hidden = false;
+        })
+        .catch(() => { /* keep hidden on failure */ });
+    }
+    refresh();
+    setInterval(refresh, 60000);
+  }
+
   /* ---------------- boot ---------------- */
 
   function boot() {
@@ -408,6 +437,7 @@
     initContact();
     initGithubStars();
     initPalette();
+    initViewCount();
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

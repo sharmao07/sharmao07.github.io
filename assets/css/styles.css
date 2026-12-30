@@ -1134,6 +1134,9 @@ img, svg { display: block; }
 .footer-right .icon-btn { height: 32px; padding: 0 7px; color: var(--muted); }
 .footer-right .icon-btn svg { width: 17px; height: 17px; }
 .footer-sep { width: 1px; height: 18px; background: var(--border); margin: 0 2px; }
+.footer-left .view-count { height: 26px; padding: 0 8px; border: 1px solid var(--border); border-radius: 999px; font-size: 12.5px; font-variant-numeric: tabular-nums; cursor: default; }
+.footer-left .view-count svg { width: 15px; height: 15px; }
+.footer-left .view-count[hidden] { display: none; }
 
 .skyline-wrap {
   width: 100%;
