@@ -1,5 +1,10 @@
 /* ==========================================================================
-   Blog index + single post rendering (reads window.POSTS from posts.js)
+   Blog index + single post rendering.
+
+   Posts auto-fetch from the public dev.to API so new articles appear on
+   their own. The manual list in posts.js (window.POSTS) renders first and
+   stays as the fallback if the fetch fails, and it carries per-post
+   overrides (pinned / featured / cover / category) matched by slug.
    ========================================================================== */
 
 (function () {
@@ -7,7 +12,9 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
-  const posts = Array.isArray(window.POSTS) ? window.POSTS.slice() : [];
+  const manualPosts = Array.isArray(window.POSTS) ? window.POSTS.slice() : [];
+  let posts = manualPosts.slice();
+  let refreshBlogIndex = null;
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -24,6 +31,57 @@
   }
 
   /* ------------------------------------------------------------------
+     dev.to auto-fetch (manual list is the fallback + override source)
+     ------------------------------------------------------------------ */
+
+  function categoryFromTags(tags) {
+    const first = (tags || [])[0];
+    if (!first) return 'Writing';
+    return first.charAt(0).toUpperCase() + first.slice(1);
+  }
+
+  function mapArticle(article, manualBySlug) {
+    const manual = manualBySlug[article.slug] || {};
+    const tags = Array.isArray(article.tag_list) ? article.tag_list : [];
+    return {
+      slug: article.slug,
+      title: article.title,
+      description: (article.description || '').trim(),
+      category: manual.category || categoryFromTags(tags),
+      date: String(article.published_at || '').slice(0, 10),
+      readTime: `${article.reading_time_minutes || 1} min read`,
+      featured: Boolean(manual.featured),
+      pinned: Boolean(manual.pinned),
+      cover: manual.cover || article.cover_image || article.social_image || 'assets/img/covers/cover-1.svg',
+      tags,
+      url: article.url,
+      body: manual.body || `<p>${esc((article.description || '').trim())}</p><p><a href="${esc(article.url)}">Read the full post on dev.to →</a></p>`,
+    };
+  }
+
+  async function fetchDevToPosts() {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 6000);
+    try {
+      const res = await fetch('https://dev.to/api/articles?username=sharma07&per_page=100', { signal: controller.signal });
+      if (!res.ok) return null;
+      const articles = await res.json();
+      if (!Array.isArray(articles) || articles.length === 0) return null;
+      const manualBySlug = {};
+      manualPosts.forEach((p) => { manualBySlug[p.slug] = p; });
+      const fetched = articles.filter((a) => a && a.slug && a.title).map((a) => mapArticle(a, manualBySlug));
+      if (fetched.length === 0) return null;
+      const fetchedSlugs = new Set(fetched.map((p) => p.slug));
+      const manualOnly = manualPosts.filter((p) => !fetchedSlugs.has(p.slug));
+      return fetched.concat(manualOnly);
+    } catch (_) {
+      return null;
+    } finally {
+      window.clearTimeout(timer);
+    }
+  }
+
+  /* ------------------------------------------------------------------
      Blog index
      ------------------------------------------------------------------ */
 
@@ -36,18 +94,22 @@
     const countEls = $$('[data-blognote-count]');
     if (!featuredRoot || !listRoot) return;
 
-    const ordered = sortedPosts();
-    const categories = ['All', ...Array.from(new Set(ordered.map((p) => p.category)))];
+    let ordered = sortedPosts();
     let currentCat = 'All';
     let query = '';
 
-    countEls.forEach((el) => { el.textContent = `${ordered.length} article${ordered.length === 1 ? '' : 's'}`; });
-
-    if (catsRoot) {
+    function renderCats() {
+      const categories = ['All', ...Array.from(new Set(ordered.map((p) => p.category)))];
+      if (!categories.includes(currentCat)) currentCat = 'All';
+      countEls.forEach((el) => { el.textContent = `${ordered.length} article${ordered.length === 1 ? '' : 's'}`; });
+      if (!catsRoot) return;
       catsRoot.innerHTML = categories.map((cat) => {
         const n = cat === 'All' ? ordered.length : ordered.filter((p) => p.category === cat).length;
-        return `<button type="button" data-cat="${esc(cat)}" aria-pressed="${cat === 'All'}">${esc(cat)} <sup>${n}</sup></button>`;
+        return `<button type="button" data-cat="${esc(cat)}" aria-pressed="${cat === currentCat}">${esc(cat)} <sup>${n}</sup></button>`;
       }).join('');
+    }
+
+    if (catsRoot) {
       catsRoot.addEventListener('click', (e) => {
         const btn = e.target.closest('button[data-cat]');
         if (!btn) return;
@@ -112,7 +174,9 @@
       if (emptyEl) emptyEl.hidden = visible.length > 0;
     }
 
+    renderCats();
     render();
+    refreshBlogIndex = () => { ordered = sortedPosts(); renderCats(); render(); };
   }
 
   /* ------------------------------------------------------------------
@@ -165,7 +229,8 @@
 
     /* copy page as markdown-ish text */
     const copyBtn = $('[data-copy-page]');
-    if (copyBtn) {
+    if (copyBtn && !copyBtn.dataset.bound) {
+      copyBtn.dataset.bound = '1';
       copyBtn.addEventListener('click', async () => {
         const label = $('[data-copy-label]', copyBtn);
         const text = [
@@ -192,7 +257,8 @@
     }
 
     const shareBtn = $('[data-share-page]');
-    if (shareBtn) {
+    if (shareBtn && !shareBtn.dataset.bound) {
+      shareBtn.dataset.bound = '1';
       shareBtn.addEventListener('click', async () => {
         const url = window.location.href;
         if (navigator.share) {
@@ -229,6 +295,19 @@
     if (page === 'home') initHomePosts();
     if (page === 'blog') initBlogIndex();
     if (page === 'post') initPost();
+
+    /* Manual list is already on screen; swap in live dev.to posts when
+       they arrive. On failure the manual list simply stays. */
+    fetchDevToPosts().then((fetched) => {
+      if (!fetched) return;
+      const slug = new URLSearchParams(window.location.search).get('slug');
+      const slugWasManual = manualPosts.some((p) => p.slug === slug);
+      posts = fetched;
+      window.POSTS = fetched;
+      if (page === 'home') initHomePosts();
+      if (page === 'blog' && refreshBlogIndex) refreshBlogIndex();
+      if (page === 'post' && slug && !slugWasManual) initPost();
+    });
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);

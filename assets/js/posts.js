@@ -1,4 +1,7 @@
 /* Writing — sharma's dev.to posts (dev.to/sharma07). Cards link to dev.to.
+   New posts auto-fetch from the dev.to API (see blog.js); this manual list
+   is the fallback if that fetch fails, and it carries per-post overrides
+   matched by slug. New articles do NOT need an entry here.
    HOW TO PIN A POST: set  "pinned": true  on that post below (and false on
    others, or pin more than one). Pinned posts always show first, with a
    "📌 Pinned" badge, on the home page and the blog page. */
