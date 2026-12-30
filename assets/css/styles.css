@@ -1630,6 +1630,9 @@ img, svg { display: block; }
 .service-right ul { margin-bottom: 8px; }
 .service-right li { margin-bottom: 3px; }
 .service-right p { margin-bottom: 5px; }
+.broader { padding: 14px 16px 16px; }
+.broader p { margin-top: 0; font-size: 15px; }
+.broader-actions { margin-top: 10px; }
 
 /* pixel S logo */
 .brand-mark { display: inline-flex; align-items: center; }
