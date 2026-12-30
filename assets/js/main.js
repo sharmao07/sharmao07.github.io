@@ -420,7 +420,7 @@
           pill.title = 'Total views: ' + n.toLocaleString('en-US');
           pill.hidden = false;
         })
-        .catch(() => { /* keep hidden on failure */ });
+        .catch(() => { /* eye stays visible; count retries on next refresh */ });
     }
     refresh();
     setInterval(refresh, 60000);
