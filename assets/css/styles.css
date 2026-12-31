@@ -1660,3 +1660,16 @@ img, svg { display: block; }
 .hero-fig { z-index: 3; }
 .hero-fig svg { width: 16px; height: 16px; flex: none; }
 .hero-fig[hidden] { display: none; }
+
+/* GitHub contribution graph (live, ghchart.rshah.org) */
+.contrib-graph { margin: 18px 0 2px; padding-top: 16px; border-top: 1px solid var(--line); }
+.contrib-graph a { display: block; }
+.contrib-graph img { display: block; width: 100%; height: auto; }
+.dark .contrib-graph img { filter: invert(1) hue-rotate(180deg); }
+.contrib-graph figcaption {
+  display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-top: 10px; font-family: var(--font-mono); font-size: 11.5px;
+  letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted);
+}
+.contrib-graph figcaption a { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.contrib-graph figcaption a:hover { color: var(--fg); }
