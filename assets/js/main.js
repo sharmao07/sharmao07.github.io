@@ -411,10 +411,10 @@
     if (!pill || !window.fetch) return;
     const num = $('[data-view-count-num]', pill);
     function refresh() {
-      fetch('https://sharmao07.goatcounter.com/counter/TOTAL.json', { cache: 'no-store' })
+      fetch('https://sharmao07.goatcounter.com/counter/TOTAL.json?t=' + Date.now(), { cache: 'no-store' })
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
         .then((d) => {
-          const n = parseInt(String(d.count).replace(/[^0-9]/g, ''), 10);
+          const n = parseInt(String(d.count != null ? d.count : d.count_unique).replace(/[^0-9]/g, ''), 10);
           if (isNaN(n)) return;
           num.textContent = formatCount(n);
           pill.title = 'Total views: ' + n.toLocaleString('en-US');

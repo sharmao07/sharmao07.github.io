@@ -61,11 +61,19 @@
 
   async function fetchDevToPosts() {
     const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 6000);
+    const timer = window.setTimeout(() => controller.abort(), 10000);
     try {
-      const res = await fetch('https://dev.to/api/articles?username=sharma07&per_page=100', { signal: controller.signal });
-      if (!res.ok) return null;
-      const articles = await res.json();
+      /* per_page must stay <=30: dev.to's API silently drops
+         organisation posts (e.g. Startup Cafe) at per_page=100. */
+      const articles = [];
+      for (let page = 1; page <= 4; page++) {
+        const res = await fetch(`https://dev.to/api/articles?username=sharma07&per_page=30&page=${page}`, { signal: controller.signal });
+        if (!res.ok) break;
+        const batch = await res.json();
+        if (!Array.isArray(batch) || batch.length === 0) break;
+        articles.push(...batch.filter((a) => a && a.user && a.user.username === 'sharma07'));
+        if (batch.length < 30) break;
+      }
       if (!Array.isArray(articles) || articles.length === 0) return null;
       const manualBySlug = {};
       manualPosts.forEach((p) => { manualBySlug[p.slug] = p; });
